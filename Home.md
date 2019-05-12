@@ -1,0 +1,3 @@
+# Hugin Wiki
+
+## Configuration Files
