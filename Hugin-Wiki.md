@@ -26,4 +26,8 @@ The `train` command can receive multiple commands, like:
 
 ## Configuration
 
-Experiment configuration is driven using specialised Yaml based configuration files. There are two types of experiment configurations [training](full-URL-of-wiki-page) and [prediction](full-URL-of-wiki-page).
+Experiment configuration is driven using specialised Yaml based configuration files. There are two types of experiment configurations [training](https://github.com/sage-group/hugin/wiki/Training-Configuration) and [prediction](https://github.com/sage-group/hugin/wiki/Prediction-Configuration).
+
+### Image matching
+
+### Input mapping
