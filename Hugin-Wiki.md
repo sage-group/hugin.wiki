@@ -25,3 +25,24 @@ The `train` command can receive multiple commands, like:
  * `--switch-to-prefix`: Workaround for ML Engine issues
 
 ## Configuration
+
+Experiment configuration is driven using specialised Yaml based configuration files.
+
+
+### Training
+
+### Global Options
+
+| Property name | Description | Example | Type |
+| :---: | :---: | :---: | :--: |
+| **model_name** | The name of the model. This name shall be used to create a folder for checkpoints, logs and final model weights. | enet_cityscape | mandatory |
+| **data_source** | To Do | !!python/object/apply:hugin.io.FileSystemLoader | mandatory |
+|**dataset_cache** | Path to yaml sample data file. Only if it does not exist, it shall be automatically created based on the properties from *data_source*. Please check that the containing folders exists. The tool does not create the corresponding folders recursivelly, only the sample **.yaml** file | path/to/sample_file.cache.yaml | mandatory
+|**window_size**| List with two elements in the format [H,W], specifying the slice window size height(H)xweight(W) to be cropped from the original image|  [ 512, 512 ] | mandatory |
+|**stride_size**| An integer specifying the stride to move the slicing window | 150 | mandatory |
+|**random_seed**| To Do | 42 | To Do |
+|**mapping**| To Do. No value| - | mandatory|
+|**model_type** | Model type. Possible options are: ToDo| keras | mandatory|
+| **model** | Model configuration properties. No value| - | mandatory |
+
+
