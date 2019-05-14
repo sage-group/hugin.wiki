@@ -69,7 +69,54 @@ Example: <br/>
 -[B02_10m_GTI]<br/>
 * **model_type** - **Mandatory parameter**. Model type. Curently Hugin supports two possible options: _keras_ or _sklearn_. <br/>
 Example: keras
-* **model** - **Mandatory parameter**.  Model configuration properties. No direct value.
+* **model** - **Mandatory parameter**. Model configuration properties. No direct value.
     * **model_builder** -  **Mandatory parameter**. Specify the model builder function, in the format **module:function_name**. <br/>
 Example: _hugin.models.unet.unet:unet_
+    * **options** - Optional parameter. Specify the options available to the model builder function. The available options depend on the function selected by the user.
     * **batch_size** - **Mandatory parameter**. Set batch size. Taken into consideration, only if `--keras-batch-size` parameters if missing.
+    * **prefetch_queue_size** - Optional parameter. This option is used for controlling the amount of data that is prefetched from the data ingestion mechanism and it aims to continuously ensure enough data is available for the model training operations, particularly it is an optimization aiming to keep the GPU accelerator usage to the maximum possible.<br/>
+Example: 10
+    * **model_path** - **Mandatory parameter**. Path and name to store final weights. Personalize path based on the _model_name_ option, host or user. <br/>
+Example: "path/to/folder/{model_name}/{hostname}-{user}.hdf5"
+    * **loss** - **Mandatory parameter**. Name of the loss function to be used in training. Either Keras predefined loss functions or custom loss. <br/>
+Example: _categorical_crossentropy_ or _!!python/name:spacenet.tools.loss.my_loss_
+    * **load_only_weights** - Optional parameter. If a model already exists at the model_path specified and this is set to True the pre-trained model is loaded instead of initializing new weights. Default value: _False_. <br/>
+Example: False
+    * **log** - **Mandatory parameter**. Path to store training logs. Personalized path based on the _model_name_ option, host, and user. <br/>
+Example: /path/to/models/{model_name}/logging-{hostname}.csv
+    * **checkpoint** - **Mandatory parameter**. Traing process checkpointing properties. No direct value.
+        * **path** -  **Mandatory parameter**. Path to store intermediate model epoch weights. Personalize path based on the _model_name_ option, host, user or metrics.<br/>
+Example: "path/to/folder/_checkpoints/%(model_name)s/%(hostname)s-%(user)s-{epoch:02d}.hdf5"
+    * **train_epochs** - **Mandatory parameter**. The number of maximum epochs for training.<br/>
+Example: 999
+    * **swap_axes** - **Mandatory parameter**. Used to swap to (nchannel, dim1, dim2..) convention and viceversa.<br/>
+Example: True
+    * **metrics** - Optional parameter. List of metrics to be computed by the model during training. Hugin supports standard Keras metrics or user-defined metrics. <br/>
+Example:<br/>
+- accuracy<br/>
+- !!python/name:hugin.tools.utils.my_metric
+    * **format_converter** -  **Mandatory parameter**. The class used for representing the output of the model, converting a GT image to different formats. Additional parmeter is **num_classes**, default value = 2. <br/>
+Example: _!!python/object/apply:hugin.io.CategoricalConverter_<br/>
+Explanation: Converts a class vector image to a one-hot encoded (categorical) vector image.
+    * **optimiser** - Optional parameter. Optimizer function to be used by the model. Default: Adam optimizer. 
+    * **early_stopping** - Optional parameter. Stop training when a monitored quantity has stopped improving. Supports Keras early stopping documented parameters.
+    * **adaptive_lr** - Optional parameter. Reduce the learning rate when a metric has stopped improving. Models often benefit from reducing the learning rate by a factor of 2-10 once learning stagnates. This callback monitors a quantity and if no improvement is seen for a 'patience' number of epochs, the learning rate is reduced.
+Optimizer function to be used by the model. Supports Keras adaptive learning rate documented parameters.
+Example: 
+```yaml 
+    early_stopping:
+        monitor: val_loss
+        patience: 10
+        verbose: 0
+        mode: auto 
+```      
+```yaml 
+    adaptive_lr:
+        monitor: val_loss
+        factor: !!float 0.1
+        patience: 3
+        verbose: 1
+        epsilon: !!float 1e-4
+        mode: min
+```    
+
