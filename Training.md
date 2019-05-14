@@ -10,7 +10,7 @@ Starting the training step:
 
 ```hugin train --config /path/to/training_config.yaml --keras-batch-size 5```
 
-The `--config` parameter is mandatory. This should be followed by the path to the training configuration file. 
+The `--config` parameter is mandatory. This should be followed by the path to the training configuration file. <br/> 
 The `--keras-batch-size` is optional. If not present, the training batch size is set from the configuration file.
 
 
