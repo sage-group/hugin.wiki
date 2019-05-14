@@ -8,9 +8,11 @@ It is mandatory to prepare a training configuration YAML file, that sets the par
 
 Starting the training step:
 
-```hugin train --config /path/to/training_config.yaml```
+```hugin train --config /path/to/training_config.yaml --keras-batch-size 5```
 
 The `--config` parameter is mandatory. This should be followed by the path to the training configuration file. 
+The `--keras-batch-size` is optional. If not present, the training batch size is set from the configuration file.
+
 
 An example can be found at *[hugin/etc/usecases/s2-forestry/train_terrasigna.yaml](https://github.com/sage-group/hugin/blob/0.1.x/etc/usecases/s2-forestry/train_terrasigna.yaml)*.
 
@@ -56,46 +58,18 @@ Example: [ 256, 256 ]
 Example: 100
 * **random_seed** - **Mandatory parameter**. An integer used to ensure the deterministic behaviour of the training process. The _random_seed_ is used at the random initialization of the model weights. <br/>
 Example: 42
-* **mapping** - **Mandatory parameter**. Includes a list of selected image types and channels (indexed from 1) for training. 
+* **mapping** - **Mandatory parameter**. Includes a list of selected image types and channels (indexed from 1) for training. No direct value.
     * **inputs** - **Mandatory parameter**. List of lists in the format [image-type,channel-number], for the input source. The image-type, must correspond with one of the idetified type_format matching patterns.<br/>
 Example: <br/>
 -[B02_10m, 1]<br/>
          -[B02_10m, 2]<br/>
          -[B02_10m, 3]<br/>
- * **target** - **Mandatory parameter**. List of lists in the format [image-type,channel-number], for the GT. The image-type, must correspond with one of the idetified type_format matching patterns. The target should be a class vector image, that will be later on transformed into one hot encoded (catagorical vector).
+    * **target** - **Mandatory parameter**. List of lists in the format [image-type,channel-number], for the GT. The image-type, must correspond with one of the idetified type_format matching patterns. The target should be a class vector image, that will be later on transformed into one hot encoded (catagorical vector).
 Example: <br/>
 -[B02_10m_GTI]<br/>
-|**model_type** | Model type. Possible options are: ToDo| keras | mandatory|
-| **model** | Model configuration properties. No value| - | mandatory |
-
-### Data source (**data_source**) properties:
-
-| Property name | Description| Example | Type |
-| :---: | :---: | :---: | :---: |
-| **kwds**| A set of specific mandatory and optional properties for *data_source*. No direct value. | - |mandatory |
-
-### Kwds (**data_source** -> **kwds**) properties:
- 
-| Property name | Description| Example | Type |
-| :---: | :---: | :---: | :---: |
-|**data_pattern** | A regex pattern that must match all the possible image types and GT images that should be included in sampling. The regex should include named gropus *(?P<name>regex)*, in order to make image pattern easier to identify.| Regex pattern on Cityscape dataset```(?P<city>[A-Za-z_]+)_(?P<seq>[0-9]{6})_(?P<frame>[0-9]{6})_(?P<type>[0-9a-zA-Z_]+)\.png$'```| mandatory|
-|**id_format** | Pattern to uniquely identify each image in the dataset, regardless of image type. Can be correlated with the named groups from *data_pattern*.| Id format pattern on Cityscape dataset ```'{city}_{seq}_{frame}'```| mandatory |
-|**type_format**| Pattern to uniquely identify each image type in the dataset, for each image id (*id_format*). Can be correlated with the named groups from *data_pattern*.| Type format pattern on Cityscape dataset   ```'{type}'``` | mandatory |
-|**input_source**| Path to training directory to extract training sampling images based on mathching *data_pattern* regex. |  path/to/training/folder | mandatory |
-|**validation_source**| Path to validation data directory to extract validation sampling images ased on mathching *data_pattern* regex. If not specified, the validation data shall be extracted from the *input_source* directory.| path/to/validation/folder | optional|
-|**randomise**| Boolean property (*True* or *False* values, default: *False*) to shuffle data before sampling. Applied on data extracted from  *input_source* directory.| True | optional|
-|**randomise_training_datasets**| Boolean property (*True* or *False* values, default: *False*) to shuffle data before sampling. Applied on data extracted from  *input_source* directory. Useful when  *validation_source* is specified.| True | optional|
-|**randomise_validation_datasets**| Boolean property (*True* or *False* values, default: *False*) to shuffle data before sampling. Applied on data extracted from  *validation_source* directory.| True | optional|
-|**use_tensorflow_io**| Used for google. Default: False.To Do| True| optional|
-|**cache_tensorflow_io**| Used for google. Default: False. To Do| True| optional |
-|**rasterio_env**| To Do. No value| - | To Do|
-
-### Mapping (**mapping**) properties:
-
-| Property name | Description| Example | Type |
-| :---: | :---: | :---: | :---: |
-|**inputs**| List of lists in the format [image-type,channel-number], for the input source. The image-type, must correspond with one of the idetified **type_format** matching patterns. |   `  - ["leftImg8bit", 1] `| mandatory
-|**target** | List of lists in the format [image-type,channel-number], for the GT. The image-type, must correspond with one of the idetified **type_format** matching patterns. The targe should be a class vector, that will be later on transformed into one hot encoded (catagorical vector)| `- ["gtFine_trainIds", 1]` | mandatory
-
-
-***
+* **model_type** - **Mandatory parameter**. Model type. Curently Hugin supports two possible options: _keras_ or _sklearn_. <br/>
+Example: keras
+* **model** - **Mandatory parameter**.  Model configuration properties. No direct value.
+    * **model_builder** -  **Mandatory parameter**. Specify the model builder function, in the format **module:function_name**. <br/>
+Example: _hugin.models.unet.unet:unet_
+    * **batch_size** - **Mandatory parameter**. Set batch size. Taken into consideration, only if `--keras-batch-size` parameters if missing.
