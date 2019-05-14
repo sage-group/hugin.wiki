@@ -1,3 +1,16 @@
+## Usage
+
+Each training operation includes:
+* pre-processing - actions applied to the input data
+* model configuration - specify inputs and outputs, customize model training parameters
+
+It is mandatory to prepare a training configuration YAML file, that sets the parameters for the training process. 
+
+Starting the training step:
+
+```hugin train --config /path/to/training_config.yaml```
+
+The `--config` paramaters is mandatory. This should be followed by the path to the training configuration file. An example can be found at *hugin/etc/usecases/s2-forestry/train_terrasigna.yaml*.
 
 ## Global Options
 
