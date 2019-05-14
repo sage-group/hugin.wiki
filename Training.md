@@ -10,14 +10,15 @@ Starting the training step:
 
 ```hugin train --config /path/to/training_config.yaml```
 
-The `--config` paramaters is mandatory. This should be followed by the path to the training configuration file. An example can be found at *hugin/etc/usecases/s2-forestry/train_terrasigna.yaml*.
+The `--config` paramaters is mandatory. This should be followed by the path to the training configuration file. 
+
+An example can be found at *[hugin/etc/usecases/s2-forestry/train_terrasigna.yaml](https://github.com/sage-group/hugin/blob/0.1.x/etc/usecases/s2-forestry/train_terrasigna.yaml)*.
 
 ## Global Options
 
-| Property name | Description | Example | Type |
-| :---: | :---: | :---: | :--: |
-| **model_name** | The name of the model. This name shall be used to create a folder for checkpoints, logs and final model weights. | enet_cityscape | mandatory |
-| **data_source** | To Do | !!python/object/apply:hugin.io.FileSystemLoader | mandatory |
+*  <span style="color:red">**model_name** </span>- **Mandatory** parameter. The name of the model. This name shall be used to create a folder for checkpoints, logs and final model weights. Example: _test_terrasigna_unet_
+* **data_source** | To Do | !!python/object/apply:hugin.io.FileSystemLoader | mandatory |
+
 |**dataset_cache** | Path to yaml sample data file. Only if it does not exist, it shall be automatically created based on the properties from *data_source*. Please check that the containing folders exists. The tool does not create the corresponding folders recursively, only the sample **.yaml** file | path/to/sample_file.cache.yaml | mandatory
 |**window_size**| List with two elements in the format [H,W], specifying the slice window size height(H)xweight(W) to be cropped from the original image|  [ 512, 512 ] | mandatory |
 |**stride_size**| An integer specifying the stride to move the slicing window | 150 | mandatory |
@@ -55,3 +56,5 @@ The `--config` paramaters is mandatory. This should be followed by the path to t
 |**inputs**| List of lists in the format [image-type,channel-number], for the input source. The image-type, must correspond with one of the idetified **type_format** matching patterns. |   `  - ["leftImg8bit", 1] `| mandatory
 |**target** | List of lists in the format [image-type,channel-number], for the GT. The image-type, must correspond with one of the idetified **type_format** matching patterns. The targe should be a class vector, that will be later on transformed into one hot encoded (catagorical vector)| `- ["gtFine_trainIds", 1]` | mandatory
 
+
+***
