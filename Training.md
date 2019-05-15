@@ -84,7 +84,7 @@ Example: _categorical_crossentropy_ or _!!python/name:spacenet.tools.loss.my_los
 Example: False
     * **log** - **Mandatory parameter**. Path to store training logs. Personalized path based on the _model_name_ option, host, and user. <br/>
 Example: /path/to/models/{model_name}/logging-{hostname}.csv
-    * **checkpoint** - **Mandatory parameter**. Traing process checkpointing properties. No direct value.
+    * **checkpoint** - **Mandatory parameter**. Training process checkpointing properties. No direct value.
         * **path** -  **Mandatory parameter**. Path to store intermediate model epoch weights. Personalize path based on the _model_name_ option, host, user or metrics.<br/>
 Example: "path/to/folder/_checkpoints/%(model_name)s/%(hostname)s-%(user)s-{epoch:02d}.hdf5"
     * **train_epochs** - **Mandatory parameter**. The number of maximum epochs for training.<br/>
@@ -93,11 +93,25 @@ Example: 999
 Example: True
     * **metrics** - Optional parameter. List of metrics to be computed by the model during training. Hugin supports standard Keras metrics or user-defined metrics. <br/>
 Example:<br/>
-- accuracy<br/>
-- !!python/name:hugin.tools.utils.my_metric
+-accuracy<br/>
+-!!python/name:hugin.tools.utils.my_metric
     * **format_converter** -  **Mandatory parameter**. The class used for representing the output of the model, converting a GT image to different formats. Additional parmeter is **num_classes**, default value = 2. <br/>
 Example: _!!python/object/apply:hugin.io.CategoricalConverter_<br/>
 Explanation: Converts a class vector image to a one-hot encoded (categorical) vector image.
+    * **augment** - Optional parameter. Allows selected augmentation types to be applied on each input tile.
+        * **operators** - **Mandatory parameter if _augment_ option exists**. Includes the desired augmentation modes. The following augmentation functions are supported, including their customization from **imgaug** module.
+            * **Fliplr** - Will flip/mirror horizontally a percentage of the input images. This operator is applied to the output as well as the input. 
+            * **Flipud** - Will flip/mirror vertically a percentage of the input images. This operator is applied to the output as well as the input.
+            * **Dropout** - Sets a certain fraction of pixels to zero/no data values. This operator can work on a channel by channel basis and if a tuple is used it will sample the probability from the given range
+            * **Sharpen** - Sharpens the images and overlays the result with the original image. As parameters, we can have alpha which can take the form of a value or tuple denoting if only the original image is visible (0) or only the sharpened image us visible (1).
+            * **Crop** - This augmentation cuts or crops away pixels at the sides of the image. This allows to cut out sub-images. The number of pixels to cut off may be defined in absolute or percent of the image size. The latter version is preferred in the case of multiple inputs. 
+            * **CropAndPad** - This augmentation crops/pads images by defined amounts in pixels or percentage (relative to the input size). Cropping removes pixels at the sides. The padding adds pixels to the sides. There are several supported padding modes; constant, edge, linear_map, maximum, median, minimum, reflect, symmetric, wrap.
+            * **CourseDropout** - Augmenter that sets rectangular areas to zero/no data. These areas can have a large size. It should be noted that currently course dropout area sizes are correlated. If we define a large area all areas will most likely be large.
+            * **Affine** - This wraps a series of affine transformation that is applied to the input images: scale (scaling the image by a factor represented by a float or a tuple on both x and y-axis), rotate (rotation happens from the center of the image, expected values range from 0 to 360), translate_percent (translation in percent with respect to x and y where 0 represents no change and 0.5 is half of the image height/width), shear (shear the image in degrees from 0 to 360)
+          * **ElasticTransformation** - Augmentation has two main parameters alpha and sigma.  The first parameter controls the strength of the displacement while the latter controls the smoothness of the displacement 
+          * **GaussianBlur** - Blurs images using Gaussian kernels.  There are other blur augmentation such as AverageBlur, MedianBlur, MotionBlur, and BilateralBlur which can be used interchangeably. The parameter sigma denotes the standard deviation of the gaussian blur. Larger numbers result in more large-scale blurring which is much slower.
+          * **Multiply** - Multiply all pixels in an image with a specific value. It can be applied per every channel of the input image. MultiplyElementwise is a similar augmentation with the difference that neighboring pixels can be multiplied by different values.
+         * **Custom->operators** - Custom augmentation operators can be included into the augmentation sequence as callbacks. They have to be able to accept a dictionary as input and as output.
     * **optimiser** - Optional parameter. Optimizer function to be used by the model. Default: Adam optimizer. 
     * **early_stopping** - Optional parameter. Stop training when a monitored quantity has stopped improving. Supports Keras early stopping documented parameters.
     * **adaptive_lr** - Optional parameter. Reduce the learning rate when a metric has stopped improving. Models often benefit from reducing the learning rate by a factor of 2-10 once learning stagnates. This callback monitors a quantity and if no improvement is seen for a 'patience' number of epochs, the learning rate is reduced.
