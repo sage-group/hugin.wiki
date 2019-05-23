@@ -61,3 +61,12 @@ ensemble:
     * **match_i** - **Mandatory parameter**. Regular expression usable for predicting using the current model only on datasets with matching id. Can be used for conditionally applying models.
     * **batch_size** - **Mandatory parameter**. Set batch size.
     * **swap_axes** - **Mandatory parameter**. Used to swap to (nchannel, dim1, dim2..) convention and viceversa.
+    * **mapping** - **Mandatory parameter**. Includes a list of selected image types and channels (indexed from 1) for prediction. No direct value.
+      * **inputs** - **Mandatory parameter**. List of lists in the format [image-type,channel-number], for the input source. The image-type must correspond with one of the identified type_format matching patterns. <br/>
+Example: <br/>
+-[B02_10m, 1] <br/>
+-[B02_10m, 2]<br/>
+-[B02_10m, 3]<br/>
+      * **target** - Optional parameter. List of lists in the format [image-type,channel-number], for the GT. The image-type, must correspond with one of the idetified type_format matching patterns. The target should be a class vector image, that will be later on transformed into one hot encoded (catagorical vector). Useful for computing specific metrics.<br/>
+Example: <br/>
+-[B02_10m_GTI]<br/>
