@@ -101,7 +101,7 @@ Example:<br/>
 Example: _!!python/object/apply:hugin.io.CategoricalConverter_<br/>
 Explanation: Converts a class vector image to a one-hot encoded (categorical) vector image.
     * **augment** - Optional parameter. Allows selected augmentation types to be applied on each input tile.
-        * **operators** - **Mandatory parameter if _augment_ option exists**. Includes the desired augmentation modes. The following augmentation functions are supported, including their customization from **imgaug** module.
+        * **operators** - **Mandatory parameter if _augment_ option exists**. Includes the desired augmentation modes. The following augmentation functions are supported, including their customization from [**imgaug**](https://imgaug.readthedocs.io/en/latest/) module.
             * **Fliplr** - Will flip/mirror horizontally a percentage of the input images. This operator is applied to the output as well as the input. 
             * **Flipud** - Will flip/mirror vertically a percentage of the input images. This operator is applied to the output as well as the input.
             * **Dropout** - Sets a certain fraction of pixels to zero/no data values. This operator can work on a channel by channel basis and if a tuple is used it will sample the probability from the given range
