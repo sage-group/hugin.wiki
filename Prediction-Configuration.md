@@ -45,9 +45,19 @@ _S2A_OPER_MSI_L1C_TL_SGS__20170519T130610_A009957_T34TFQ_N02.03_B01_60m_GTI.tif_
   B01_60m_GTI: S2A_OPER_MSI_L1C_TL_SGS__20170519T130610_A009957_T34TFQ_N02.03_B01_60m_GTI.tif
 } 
 ```
-* **ensemble** - **Mandatory parameter**. Global configuration for ensembling method. It is used for merging results of multiple models and/or merging prediction for one pixel from multiple strides. Currently we support only _average_. <br>
+* **ensemble** - **Mandatory parameter**. Global configuration for the ensembling method. It is used for merging results of multiple models and/or merging prediction for one pixel from multiple strides. Currently, we support only _average_. <br>
 Example: 
 ```yaml
 ensemble:
   method: average
 ```
+* **model** - **Mandatory parameter**. Includes all the models to be used in prediction. At least one model should be mentioned. 
+  * **model_name** - **Mandatory parameter**. Replace _model_name_ with the actual model name. If multiple models are present, it should be unique. 
+    * **path** - **Mandatory parameter**. Full path to the stored pre-trained model weights. 
+    * **builder** - **Mandatory parameter**. Specify the model builder function, in the format **module:function_name**.
+    * **type** - **Mandatory parameter**. Model type. Currently Hugin supports two possible options: keras or sklearn. 
+    * **window_size** - **Mandatory parameter**. List with two elements in the format [W, H], specifying the slice window size weight(W)xheight(H) to be cropped from the original image. Useful if the model to train is built for a specific input image size. 
+    * **stride_size** - **Mandatory parameter**. An integer specifying the stride to move the slicing window across the input image. 
+    * **match_i** - **Mandatory parameter**. Regular expression usable for predicting using the current model only on datasets with matching id. Can be used for conditionally applying models.
+    * **batch_size** - **Mandatory parameter**. Set batch size.
+    * **swap_axes** - **Mandatory parameter**. Used to swap to (nchannel, dim1, dim2..) convention and viceversa.
