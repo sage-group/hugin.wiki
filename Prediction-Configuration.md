@@ -45,3 +45,9 @@ _S2A_OPER_MSI_L1C_TL_SGS__20170519T130610_A009957_T34TFQ_N02.03_B01_60m_GTI.tif_
   B01_60m_GTI: S2A_OPER_MSI_L1C_TL_SGS__20170519T130610_A009957_T34TFQ_N02.03_B01_60m_GTI.tif
 } 
 ```
+* **ensemble** - **Mandatory parameter**. Global configuration for ensembling method. It is used for merging results of multiple models and/or merging prediction for one pixel from multiple strides. Currently we support only _average_. <br>
+Example: 
+```yaml
+ensemble:
+  method: average
+```
