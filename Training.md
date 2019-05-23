@@ -116,9 +116,9 @@ Explanation: Converts a class vector image to a one-hot encoded (categorical) ve
           * **Custom->operators** - Custom augmentation operators can be included into the augmentation sequence as callbacks. They have to be able to accept a dictionary as input and as output.
         * **random_order** - **Mandatory parameter if _augment_ option exists**. If True, the selected augmentation operation will be applied in a random order, otherwise, they will be applied in sequential order as they were defined.\<br>
 Example: True
-    * **optimiser** - Optional parameter. Optimizer function to be used by the model. Default: Adam optimizer. 
-    * **early_stopping** - Optional parameter. Stop training when a monitored quantity has stopped improving. Supports Keras early stopping documented parameters.
-    * **adaptive_lr** - Optional parameter. Reduce the learning rate when a metric has stopped improving. Models often benefit from reducing the learning rate by a factor of 2-10 once learning stagnates. This callback monitors a quantity and if no improvement is seen for a 'patience' number of epochs, the learning rate is reduced.
+    * **optimiser** - Optional parameter. Optimizer function to be used by the model. Default: Adam optimizer.[List](https://keras.io/optimizers/) of predefined Keras optimizers.
+    * [**early_stopping**](https://keras.io/callbacks/) - Optional parameter. Stop training when a monitored quantity has stopped improving. Supports Keras early stopping documented parameters.
+    * [**adaptive_lr**](https://keras.io/callbacks/) - Optional parameter. Reduce the learning rate when a metric has stopped improving. Models often benefit from reducing the learning rate by a factor of 2-10 once learning stagnates. This callback monitors a quantity and if no improvement is seen for a 'patience' number of epochs, the learning rate is reduced.
 Optimizer function to be used by the model. Supports Keras adaptive learning rate documented parameters. <br/br>
 Example: 
 ```yaml 
