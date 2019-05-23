@@ -25,6 +25,8 @@ Value: _!!python/object/apply:hugin.io.FileSystemLoader_<br/><br/>
 Additional options for the loader may be specified under **kwds** parameter.
     * **input_source** - **Mandatory parameter**. Path to input training directory to extract training sampling images based on matching the _data_pattern_ regex. The loader recursively iterate through all the inside directories for matching file names.<br/>
 Example: /path/to/input_training/folder
+    * **validation_source** - Optional parameter. Path to input validation directory to extract validation sampling images based on matching the _data_pattern_ regex. The loader recursively iterate through all the inside directories for matching file names.<br/>. Although not mandatory, it is *strongly reccomended* to include a validation source directory during the training process.
+Example: /path/to/input_validation/folder
     * **data_pattern** - **Mandatory** parameter. A regex pattern that must match all the possible image types and ground truth (GT) images that should be included in the sampling. The regex should include named groups _(?P<group_name>regex)_, in order to make the image name pattern easier to identify. <br/>
 Example: _'(?P<name>[0-9A-Za-z_]+)__(?P<idx>[A-Za-z0-9_\.]+)_(?P<type>B.*)\.tif$'_ <br/>
 Explanation: A match for the pattern is: _S2A_OPER_MSI_L1C_TL_SGS__20170519T130610_A009957_T34TFQ_N02.05_B01_60m.tif_ <br/> **name** = _S2A_OPER_MSI_L1C_TL_SGS <br/> **idx** = 20170519T130610_A009957_T34TFQ_N02.05 <br/> **type** = B01_60m
